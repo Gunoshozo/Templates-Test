@@ -1,0 +1,100 @@
+name: Bug report
+description: Report a problem or unexpected behavior
+title: "[Bug][Game Name - PatchName/No Patch]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        Please fill out the form as completely as possible, don't forget to fill in the name [Game Name] and [Patch] if you are playing with a patch.
+        Reports without logs and reproduction steps are hard to investigate and have lower chances of being resolved.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched [existing issues](https://github.com/CommitteeOfZero/impacto/issues?q=is%3Aissue+state%3Aopen) and this bug has not been reported yet
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the bug.
+      placeholder: What went wrong?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably trigger the bug.
+      placeholder: |
+        1. Open '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See the error
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Found in Settings → About.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. Windows 11 23H2 / macOS 14.4 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Additional environment details
+      description: Anything relevant, such as hardware, some software used in pair with Impacto, etc.
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Logs
+
+        Logs are required for most bug reports. To collect them:
+
+        1. Launch game through Impacto executable
+        2. In the Launcher under **General Settings** enable **Log To File**.
+        3. Set the log level to **Debug** or higher (Debug, Trace, etc.). Lower levels (Info, Warning, Error) might not contain enough detail.
+        4. Check that all Log Channels are enabled
+        5. Reproduce the bug.
+        6. Find log file. Check the path in the Ovelay (Shift 0) "About" tab -> "Files and Directories" -> "Log File"
+        6. Attach the log file below (drag and drop it into the field), or paste the relevant part.
+
+        > ⚠️ **Privacy warning:** logs may contain personal data such as your **username** or file paths. Please review the logs and **anonymize them yourself** before posting. Anything you upload here is publicly visible.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Attach the log file or paste the relevant part. Make sure personal data has been removed.
+      placeholder: Drag and drop the log file here, or paste the relevant lines.
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Attach a screenshot or screen recording that shows the problem. You can drag and drop files into this field or paste a link to a YouTube video.
+    validations:
+      required: false
